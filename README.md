@@ -137,8 +137,8 @@ $killmails = $sso->getParsedResponse($request);
 
 ```sh
 composer install
-composer test     # Pest
-composer analyse  # PHPStan
+composer test           # PHPStan, then Pest
+composer test:coverage  # Pest with a coverage report
 ```
 
 ## License

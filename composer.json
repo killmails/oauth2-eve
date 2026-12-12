@@ -46,7 +46,16 @@
     }
   },
   "scripts": {
-    "analyse": "phpstan analyse",
-    "test": "pest"
+    "test:static": "phpstan --no-ansi",
+    "test:unit": "pest",
+    "test:coverage": "pest --coverage",
+    "test": [
+      "@test:static",
+      "@test:unit"
+    ],
+    "release": [
+      "@test",
+      "v=$(git cliff --bumped-version) && git cliff --bump -o CHANGELOG.md && git add CHANGELOG.md && git commit -m \"chore(release): prepare for $v\" && git tag -a \"$v\" -m \"$v\" && git push --follow-tags && echo \"https://github.com/killmails/oauth2-eve/releases/new?tag=$v&title=$v\" && git cliff --latest --strip all"
+    ]
   }
 }
