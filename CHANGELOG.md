@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.1.1](https://github.com/killmails/oauth2-eve/compare/v2.1.0...v2.1.1) - 2026-12-12
+
+### Fixed
+
+- Move back to GitHub for Composer compatibility ([a585947](https://github.com/killmails/oauth2-eve/commit/a585947f99b0b2868530227aff90aaf353962c93))
+
 ## [2.1.0](https://github.com/killmails/oauth2-eve/compare/v2.0.2...v2.1.0) - 2026-12-12
 
 ### Added
