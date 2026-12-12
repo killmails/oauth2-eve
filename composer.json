@@ -1,20 +1,26 @@
 {
+  "$schema": "https://getcomposer.org/schema.json",
   "name": "killmails/oauth2-eve",
   "description": "EVE Online OAuth 2.0 Client Provider for The PHP League OAuth2-Client",
   "license": "MIT",
+  "homepage": "https://github.com/killmails/oauth2-eve",
   "authors": [
     {
       "name": "Oizys",
-      "email": "oziys@killmails.com",
       "homepage": "https://killmails.com"
     }
   ],
+  "support": {
+    "issues": "https://github.com/killmails/oauth2-eve/issues",
+    "source": "https://github.com/killmails/oauth2-eve"
+  },
   "keywords": [
     "oauth",
     "oauth2",
     "client",
     "authorization",
     "authentication",
+    "sso",
     "eve",
     "eve-online"
   ],
