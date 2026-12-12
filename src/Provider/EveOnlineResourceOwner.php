@@ -6,9 +6,7 @@ use League\OAuth2\Client\Provider\ResourceOwnerInterface;
 
 class EveOnlineResourceOwner implements ResourceOwnerInterface
 {
-    /**
-     * @param array<string,mixed> $response
-     */
+    /** @param array<string,mixed> $response The token claims `sub`, `name`, `owner` and `scp` */
     public function __construct(protected readonly array $response = []) {}
 
     /** The character ID, read from a subject like `CHARACTER:EVE:<id>`. */
@@ -29,6 +27,12 @@ class EveOnlineResourceOwner implements ResourceOwnerInterface
     public function getOwner(): string
     {
         return $this->claim("owner");
+    }
+
+    /** @return list<string> The scopes the character granted to the access token */
+    public function getScopes(): array
+    {
+        return array_values(array_filter((array) ($this->response["scp"] ?? []), is_string(...)));
     }
 
     /** @return array<string,mixed> The raw token claims */

@@ -107,6 +107,7 @@ class EveOnline extends AbstractProvider
             "sub" => $jwt->sub ?? null,
             "name" => $jwt->name ?? null,
             "owner" => $jwt->owner ?? null,
+            "scp" => (array) ($jwt->scp ?? []),
         ]);
     }
 
