@@ -81,7 +81,7 @@ If the SSO serves a broken key set, php-jwt throws `DomainException` or `Invalid
 
 ### Scopes
 
-Pass the [ESI scopes](https://developers.eveonline.com/docs/services/esi/) your application needs when you build the authorization URL. The provider joins them with spaces, as EVE SSO expects.
+Pass the [ESI scopes](https://developers.eveonline.com/docs/services/esi/overview/#authentication) your application needs when you build the authorization URL. The provider joins them with spaces, as EVE SSO expects.
 
 ```php
 $url = $sso->getAuthorizationUrl([
