@@ -2,6 +2,7 @@
 
 [![Release](https://img.shields.io/github/v/release/killmails/oauth2-eve?style=flat-square)](https://github.com/killmails/oauth2-eve/releases)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![Tests](https://img.shields.io/github/actions/workflow/status/killmails/oauth2-eve/tests.yaml?branch=main&label=tests&style=flat-square)](https://github.com/killmails/oauth2-eve/actions/workflows/tests.yaml)
 [![Packagist Downloads](https://img.shields.io/packagist/dt/killmails/oauth2-eve?style=flat-square)](https://packagist.org/packages/killmails/oauth2-eve)
 
 This package adds [EVE Online SSO](https://developers.eveonline.com/docs/services/sso/) support to the PHP League's [OAuth 2.0 Client](https://github.com/thephpleague/oauth2-client).
