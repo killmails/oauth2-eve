@@ -104,9 +104,9 @@ class EveOnline extends AbstractProvider
         $this->verifyClaims($jwt);
 
         return new EveOnlineResourceOwner([
-            "sub" => $jwt->sub,
-            "name" => $jwt->name,
-            "owner" => $jwt->owner,
+            "sub" => $jwt->sub ?? null,
+            "name" => $jwt->name ?? null,
+            "owner" => $jwt->owner ?? null,
         ]);
     }
 
