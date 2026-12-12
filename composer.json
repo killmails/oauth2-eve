@@ -26,12 +26,12 @@
   ],
   "require": {
     "php": "^8.3",
-    "league/oauth2-client": "^2.9",
-    "firebase/php-jwt": "^6.10.2",
-    "pestphp/pest": "^4.1.4"
+    "ext-openssl": "*",
+    "league/oauth2-client": "^2.10",
+    "firebase/php-jwt": "^7.3"
   },
   "require-dev": {
-    "strobotti/php-jwk": "^1.4"
+    "pestphp/pest": "^4.7 || ^5.4"
   },
   "autoload": {
     "psr-4": {
