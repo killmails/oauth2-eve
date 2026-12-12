@@ -1,6 +1,10 @@
-.github export-ignore
-tests export-ignore
-.gitattributes export-ignore
-.gitignore export-ignore
-phpunit.xml export-ignore
-shell.nix export-ignore
+* text=auto eol=lf
+
+*.php diff=php
+*.md  diff=markdown
+
+/.gitattributes    export-ignore
+/.gitignore        export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist  export-ignore
+/tests             export-ignore
