@@ -31,7 +31,8 @@
     "firebase/php-jwt": "^7.3"
   },
   "require-dev": {
-    "pestphp/pest": "^4.7 || ^5.4"
+    "pestphp/pest": "^4.7 || ^5.4",
+    "phpstan/phpstan": "^2.4"
   },
   "autoload": {
     "psr-4": {
@@ -39,11 +40,13 @@
     }
   },
   "config": {
+    "sort-packages": true,
     "allow-plugins": {
       "pestphp/pest-plugin": true
     }
   },
   "scripts": {
+    "analyse": "phpstan analyse",
     "test": "pest"
   }
 }
