@@ -9,10 +9,22 @@ use League\OAuth2\Client\Provider\Exception\IdentityProviderException;
 use League\OAuth2\Client\Token\AccessToken;
 use League\OAuth2\Client\Tool\BearerAuthorizationTrait;
 use Psr\Http\Message\ResponseInterface;
+use stdClass;
+use UnexpectedValueException;
 
 class EveOnline extends AbstractProvider
 {
     use BearerAuthorizationTrait;
+
+    /** Values the SSO uses for the `iss` claim of an access token. */
+    public const ISSUERS = [
+        "https://login.eveonline.com/",
+        "https://login.eveonline.com",
+        "login.eveonline.com",
+    ];
+
+    /** Audience value every access token has besides the client ID. */
+    public const AUDIENCE = "EVE Online";
 
     /** The SSO page where the user logs in and approves the requested scopes. */
     public function getBaseAuthorizationUrl(): string
@@ -76,16 +88,50 @@ class EveOnline extends AbstractProvider
         throw new IdentityProviderException($message, $status, $data);
     }
 
+    /**
+     * Verifies the access token and reads the character from its claims.
+     *
+     * @param array<string,mixed> $response The JWKS returned by the SSO
+     *
+     * @throws UnexpectedValueException If the token is invalid, expired or for another client
+     */
     protected function createResourceOwner(
         array $response,
         AccessToken $token,
     ): EveOnlineResourceOwner {
-        $jwt = JWT::decode($token, JWK::parseKeySet($response));
+        $jwt = JWT::decode($token->getToken(), JWK::parseKeySet($response));
+
+        $this->verifyClaims($jwt);
 
         return new EveOnlineResourceOwner([
             "sub" => $jwt->sub,
             "name" => $jwt->name,
             "owner" => $jwt->owner,
         ]);
+    }
+
+    /**
+     * Checks that the token expires, and that the SSO issued it to this client.
+     *
+     * @throws UnexpectedValueException If the expiry is missing, or the issuer or audience is wrong
+     */
+    protected function verifyClaims(stdClass $jwt): void
+    {
+        if (!isset($jwt->exp)) {
+            throw new UnexpectedValueException("Token has no expiry");
+        }
+
+        if (!in_array($jwt->iss ?? null, self::ISSUERS, true)) {
+            throw new UnexpectedValueException("Invalid token issuer");
+        }
+
+        $audience = (array) ($jwt->aud ?? []);
+
+        if (
+            !in_array($this->clientId, $audience, true) ||
+            !in_array(self::AUDIENCE, $audience, true)
+        ) {
+            throw new UnexpectedValueException("Invalid token audience");
+        }
     }
 }
