@@ -1,23 +1,28 @@
 <?php
 
-test("with valid user data", function (): void {
-    $user = resourceOwner();
+use Killmails\OAuth2\Client\Provider\EveOnlineResourceOwner;
 
-    expect($user->getId())->toBe(123456);
-    expect($user->getName())->toBe("mock_name");
-    expect($user->getOwner())->toBe("mock_owner");
+it("parses the character ID from the subject", function (string $sub, int $id): void {
+    expect((new EveOnlineResourceOwner(["sub" => $sub]))->getId())->toBe($id);
+})->with([
+    "character" => ["CHARACTER:EVE:2112625428", 2112625428],
+    "not a number" => ["CHARACTER:EVE:abc", 0],
+    "missing" => ["", 0],
+]);
 
-    expect($user->toArray())->toBe([
-        "sub" => "CHARACTER:EVE:123456",
-        "name" => "mock_name",
-        "owner" => "mock_owner",
-    ]);
-});
+it("returns the scopes as a list of strings", function (mixed $scp, array $scopes): void {
+    expect((new EveOnlineResourceOwner(["scp" => $scp]))->getScopes())->toBe($scopes);
+})->with([
+    "several" => [["publicData", "esi-mail.read_mail.v1"], ["publicData", "esi-mail.read_mail.v1"]],
+    "one, as a string" => ["publicData", ["publicData"]],
+    "with non-strings" => [["publicData", 42, null], ["publicData"]],
+]);
 
-test("with invalid user data", function (): void {
-    $user = resourceOwner("mock_character_id");
+it("returns empty values when claims are missing", function (): void {
+    $owner = new EveOnlineResourceOwner();
 
-    expect($user->getId())->toBeEmpty();
-    expect($user->getName())->toBe("mock_name");
-    expect($user->getOwner())->toBe("mock_owner");
+    expect($owner->getId())->toBe(0)
+        ->and($owner->getName())->toBe("")
+        ->and($owner->getOwner())->toBe("")
+        ->and($owner->getScopes())->toBe([]);
 });

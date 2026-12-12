@@ -1,0 +1,12 @@
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "use": "sig",
+      "alg": "RS256",
+      "kid": "JWT-Signature-Key",
+      "n": "s-CP9994NjRAFP2UEP1pFYXFnJDcH2kwDX0TpRuvo9lz6Lsjf8ydxKi0yAgeIJjQ55zpJ_4v9-nGMRk5LwkXJS4Bxd54kzuyr9nsWAc1ekun5lJ2D0m3QPPGv2zltbQ3Dk0gfHmHqIQFpIOpMrShaa5btLBaLLcOMKohDN2vSjqH18lNwdE5hs5YT-RIoqI3Um6WSgUAmK41HRt4g-ZKjfAAxB4TrtOnkRRJy3jNZ4yTev9HQTOqc8Enhe1zv3BSXrvrL8QMpGjDgdRhozNI1uT4AYmcrjblxcYwmQh6CV7x1UZJ5ges01uo-Oz_uORS8FNq1sGkIW1j_maD465NpQ",
+      "e": "AQAB"
+    }
+  ]
+}
