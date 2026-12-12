@@ -5,6 +5,7 @@ namespace Killmails\OAuth2\Client\Provider;
 use Firebase\JWT\JWK;
 use Firebase\JWT\JWT;
 use League\OAuth2\Client\Provider\AbstractProvider;
+use League\OAuth2\Client\Provider\Exception\IdentityProviderException;
 use League\OAuth2\Client\Token\AccessToken;
 use League\OAuth2\Client\Tool\BearerAuthorizationTrait;
 use Psr\Http\Message\ResponseInterface;
@@ -47,7 +48,33 @@ class EveOnline extends AbstractProvider
         return " ";
     }
 
-    protected function checkResponse(ResponseInterface $response, $data): void {}
+    /**
+     * Throws when the SSO answers with an HTTP error or an `error` field.
+     *
+     * @param array<string,mixed>|string $data The decoded JSON body, or the raw text
+     *
+     * @throws IdentityProviderException
+     */
+    protected function checkResponse(ResponseInterface $response, $data): void
+    {
+        $status = $response->getStatusCode();
+        $body = is_array($data) ? $data : [];
+        $error = $body["error"] ?? null;
+
+        if ($status < 400 && $error === null) {
+            return;
+        }
+
+        $description = $body["error_description"] ?? null;
+
+        $message = match (true) {
+            is_string($description) => $description,
+            is_string($error) => $error,
+            default => $response->getReasonPhrase() ?: "HTTP {$status}",
+        };
+
+        throw new IdentityProviderException($message, $status, $data);
+    }
 
     protected function createResourceOwner(
         array $response,
