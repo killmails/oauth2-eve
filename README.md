@@ -98,13 +98,13 @@ The provider requests no scopes by default. You must also enable each scope for 
 
 `getResourceOwner()` returns an `EveOnlineResourceOwner`:
 
-| Method        | Returns                                                                    |
-| ------------- | -------------------------------------------------------------------------- |
-| `getId()`     | The character ID, as an `int`                                              |
-| `getName()`   | The character name                                                         |
+| Method        | Returns                                                                                                                                  |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `getId()`     | The character ID, as an `int`                                                                                                            |
+| `getName()`   | The character name                                                                                                                       |
 | `getOwner()`  | The owner hash. It changes when the character moves to another account, so compare it to the stored hash before you trust stored tokens. |
-| `getScopes()` | The scopes the character granted, as a list of strings                     |
-| `toArray()`   | The `sub`, `name`, `owner` and `scp` claims as an array                    |
+| `getScopes()` | The scopes the character granted, as a list of strings                                                                                   |
+| `toArray()`   | The `sub`, `name`, `owner` and `scp` claims as an array                                                                                  |
 
 ### Refreshing tokens
 

@@ -1,6 +1,4 @@
 # git-cliff ~ configuration file
-# https://git-cliff.org/docs/configuration
-
 [remote]
 offline = true
 github = { owner = "killmails", repo = "oauth2-eve" }
